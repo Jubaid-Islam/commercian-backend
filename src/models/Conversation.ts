@@ -14,6 +14,26 @@ const messageSchema = new Schema(
 const conversationSchema = new Schema(
   {
     participants: { type: [String], required: true },
+    participantCategories: {
+      type: [
+        {
+          sessionId: { type: String, required: true },
+          category: {
+            type: String,
+            enum: [
+              'Study & Exam',
+              'Career & Skill',
+              'Communication & English',
+              'Ideas & Technology',
+              'Program & Planning',
+              'Explore & Fun',
+            ],
+            required: true,
+          },
+        },
+      ],
+      default: [],
+    },
     active: { type: Boolean, default: true, index: true },
     messages: { type: [messageSchema], default: [] },
   },
